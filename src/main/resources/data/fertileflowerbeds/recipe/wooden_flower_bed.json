@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "xbx",
+    "xdx",
+    "xxx"
+  ],
+  "key": {
+    "x": {
+      "tag": "minecraft:logs"
+    },
+    "d": {
+      "item": "minecraft:dirt"
+    },
+    "b": {
+      "item": "minecraft:bone_meal"
+    }
+  },
+  "result": {
+    "id": "fertileflowerbeds:wooden_flower_bed",
+    "count": 1
+  }
+}

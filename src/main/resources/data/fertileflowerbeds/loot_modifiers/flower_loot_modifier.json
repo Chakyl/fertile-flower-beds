@@ -1,0 +1,5 @@
+{
+  "type": "fertileflowerbeds:flower_loot_modifier",
+  "conditions": [],
+  "harvests_flowers": "fertileflowerbeds:harvests_flowers"
+}

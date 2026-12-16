@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "fertileflowerbeds:block/wooden_flower_bed_bottom",
+    "side": "fertileflowerbeds:block/wooden_flower_bed_side",
+    "top": "fertileflowerbeds:block/wooden_flower_bed_top"
+  }
+}
