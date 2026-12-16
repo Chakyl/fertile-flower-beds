@@ -5,7 +5,6 @@ import com.mojang.serialization.Codec;
 import io.github.chakyl.fertileflowerbeds.data.FlowerMutations;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.datamaps.DataMapType;
 

@@ -36,25 +36,25 @@ public class FlowerLootModifier extends LootModifier {
     }
 
     @Override
-    protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
+    protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> loot, LootContext context) {
         BlockState state = context.getParamOrNull(LootContextParams.BLOCK_STATE);
-        if (state == null || !state.is(BlockTags.FLOWERS)) return generatedLoot;
+        if (state == null || !state.is(BlockTags.FLOWERS)) return loot;
         Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
         if (origin != null) {
             BlockState belowState = context.getLevel().getBlockState(BlockPos.containing(origin).below());
             if (belowState.is(FertileTags.FLOWER_BED)) {
-                return generatedLoot;
+                return loot;
             }
         }
-        ItemStack tool = context.getParamOrNull(LootContextParams.TOOL);
-        if (tool != null && !tool.isEmpty()) {
-            if (tool.is(this.allowedToolTag)) return generatedLoot;
+        ItemStack itemStack = context.getParamOrNull(LootContextParams.TOOL);
+        if (itemStack != null && !itemStack.isEmpty()) {
+            if (itemStack.is(this.allowedToolTag)) return loot;
             HolderLookup.RegistryLookup<Enchantment> enchantments = context.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
-            int silkTouchLevel = tool.getEnchantmentLevel(enchantments.getOrThrow(Enchantments.SILK_TOUCH));
-            if (silkTouchLevel > 0) return generatedLoot;
+            int silkTouchLevel = itemStack.getEnchantmentLevel(enchantments.getOrThrow(Enchantments.SILK_TOUCH));
+            if (silkTouchLevel > 0) return loot;
         }
-        generatedLoot.clear();
-        return generatedLoot;
+        loot.clear();
+        return loot;
     }
 
     @Override

@@ -4,11 +4,7 @@ package io.github.chakyl.fertileflowerbeds.data;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.world.level.block.Block;
-
-import java.util.List;
 
 public class FlowerMutation {
     float chance;

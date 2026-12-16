@@ -7,15 +7,12 @@ import io.github.chakyl.fertileflowerbeds.registry.DataMapRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoublePlantBlock;
-import net.minecraft.world.level.block.TallFlowerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.common.util.TriState;
 
@@ -27,7 +24,6 @@ public class FlowerBedBlock extends Block {
     protected boolean isRandomlyTicking(BlockState state) {
         return true;
     }
-
 
     protected void randomTick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
         if (pLevel.isAreaLoaded(pPos, 1)) {
@@ -43,9 +39,8 @@ public class FlowerBedBlock extends Block {
                 if (!neighborState.is(pState.getBlock())) continue;
 
                 BlockPos abovePos = neighborPos.above();
-                BlockState aboveState = pLevel.getBlockState(abovePos);
 
-                if (aboveState.isAir()) {
+                if (pLevel.getBlockState(abovePos).isAir()) {
                     BlockState newState = getNewFlower(pLevel, pState, originalFlower, neighborPos);
                     if (newState.getBlock() instanceof DoublePlantBlock) {
                         if (pLevel.getBlockState(abovePos.above()).isAir()) {
@@ -68,8 +63,7 @@ public class FlowerBedBlock extends Block {
                 BlockPos targetPos = neighborPos.relative(targetDirection);
                 BlockState targetNeighborState = pLevel.getBlockState(targetPos);
                 if (!targetNeighborState.is(pState.getBlock())) continue;
-                BlockPos aboveTargetPos = targetPos.above();
-                BlockState aboveTargetState = pLevel.getBlockState(aboveTargetPos);
+                BlockState aboveTargetState = pLevel.getBlockState(targetPos.above());
                 for (FlowerMutation mutation : mutations) {
                     if (aboveTargetState.is(mutation.getRequiredFlower()) && pLevel.getRandom().nextFloat() < mutation.getChance()) {
                         return mutation.getMutationFlower().defaultBlockState();
