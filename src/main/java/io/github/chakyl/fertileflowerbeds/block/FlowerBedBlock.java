@@ -1,6 +1,7 @@
 package io.github.chakyl.fertileflowerbeds.block;
 
 import com.mojang.serialization.MapCodec;
+import io.github.chakyl.fertileflowerbeds.FertileFlowerBeds;
 import io.github.chakyl.fertileflowerbeds.data.FlowerMutation;
 import io.github.chakyl.fertileflowerbeds.data.FlowerMutations;
 import io.github.chakyl.fertileflowerbeds.registry.DataMapRegistry;
@@ -26,6 +27,7 @@ public class FlowerBedBlock extends Block {
     }
 
     protected void randomTick(BlockState pState, ServerLevel pLevel, BlockPos pPos, RandomSource pRandom) {
+        if (FertileFlowerBeds.CONFIG.globalSpreadChance.getAsDouble() < pRandom.nextDouble()) return;
         if (pLevel.isAreaLoaded(pPos, 1)) {
             if (pLevel.isClientSide()) return;
             BlockState originalFlower = pLevel.getBlockState(pPos.above());

@@ -1,9 +1,12 @@
 package io.github.chakyl.fertileflowerbeds.data;
 
 import com.mojang.serialization.Codec;
+import net.minecraft.world.level.block.Block;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import static io.github.chakyl.fertileflowerbeds.registry.DataMapRegistry.FLOWER_MUTATIONS;
 
 public class FlowerMutations extends ArrayList<FlowerMutation> {
 

@@ -15,13 +15,13 @@ public class DataMapRegistry {
             loc("flower_mutations"),
             Registries.BLOCK,
             FlowerMutations.CODEC
-    ).build();
+    ).synced(FlowerMutations.CODEC, false).build();
 
     public static final DataMapType<Block, Float> SPREADING_FLOWERS = DataMapType.builder(
             loc("spreading_flowers"),
             Registries.BLOCK,
             Codec.FLOAT
-    ).build();
+    ).synced(Codec.FLOAT, false).build();
 
     static <T> T getOrDefault(Block block, DataMapType<Block, T> dataMap, T d) {
         T data = block.builtInRegistryHolder().getData(dataMap);

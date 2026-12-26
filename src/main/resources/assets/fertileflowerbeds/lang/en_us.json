@@ -2,5 +2,9 @@
   "itemGroup.fertileflowerbeds": "Fertile Flower Beds",
   "block.fertileflowerbeds.wooden_flower_bed": "Wooden Flower Bed",
   "jei.fertileflowerbeds.title.flower_mutation_category": "Flower Mutation",
-  "jei.fertileflowerbeds.chance": "%s chance"
+  "jei.fertileflowerbeds.chance": "%s chance",
+  "tooltip.fertileflowerbeds.spread_info_hold": "Hold [§7Shift§8]",
+  "tooltip.fertileflowerbeds.spread_info": "Flower Bed Info:",
+  "tooltip.fertileflowerbeds.spread_chance": " %s%% chance to spread",
+  "tooltip.fertileflowerbeds.has_mutations": " Has mutations"
 }
