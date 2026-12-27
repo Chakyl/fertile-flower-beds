@@ -42,9 +42,7 @@ public class FlowerLootModifier extends LootModifier {
         Vec3 origin = context.getParamOrNull(LootContextParams.ORIGIN);
         if (origin != null) {
             BlockState belowState = context.getLevel().getBlockState(BlockPos.containing(origin).below());
-            if (belowState.is(FertileTags.FLOWER_BED)) {
-                return loot;
-            }
+            if (belowState.is(FertileTags.FLOWER_BED)) return loot;
         }
         ItemStack itemStack = context.getParamOrNull(LootContextParams.TOOL);
         if (itemStack != null && !itemStack.isEmpty()) {

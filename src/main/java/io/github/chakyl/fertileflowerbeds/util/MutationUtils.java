@@ -11,9 +11,7 @@ public class MutationUtils {
     public static boolean isInOtherMutation(Block target) {
         for (FlowerMutations mutations : BuiltInRegistries.BLOCK.getDataMap(FLOWER_MUTATIONS).values()) {
             for (FlowerMutation mutation : mutations) {
-                if (mutation.getRequiredFlower() == target || mutation.getMutationFlower() == target) {
-                    return true;
-                }
+                if (mutation.getRequiredFlower() == target ) return true;
             }
         }
         return false;

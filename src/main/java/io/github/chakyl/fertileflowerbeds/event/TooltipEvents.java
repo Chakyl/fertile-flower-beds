@@ -5,7 +5,6 @@ import io.github.chakyl.fertileflowerbeds.FertileFlowerBeds;
 import io.github.chakyl.fertileflowerbeds.registry.DataMapRegistry;
 import io.github.chakyl.fertileflowerbeds.util.MutationUtils;
 import net.minecraft.ChatFormatting;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
@@ -34,17 +33,12 @@ public class TooltipEvents {
         if (flowerBlock == null) return;
         Float spreadChance = BuiltInRegistries.BLOCK.wrapAsHolder(flowerBlock).getData(DataMapRegistry.SPREADING_FLOWERS);
         if (spreadChance == null) return;
-        if (Screen.hasShiftDown()) {
-            comp.add(tooltipIndex, Component.translatable("tooltip.fertileflowerbeds.spread_info").withStyle(ChatFormatting.WHITE));
-            tooltipIndex++;
-            comp.add(tooltipIndex, Component.translatable("tooltip.fertileflowerbeds.spread_chance", (int) Math.floor(spreadChance * 100)).withStyle(ChatFormatting.GRAY));
-            tooltipIndex++;
-            if (MutationUtils.canMutate(flowerBlock)) {
-                comp.add(tooltipIndex, Component.translatable("tooltip.fertileflowerbeds.has_mutations").withStyle(ChatFormatting.GREEN));
-            }
-
-        } else {
-            comp.add(tooltipIndex, Component.translatable("tooltip.fertileflowerbeds.spread_info_hold").withStyle(ChatFormatting.DARK_GRAY));
+        comp.add(tooltipIndex, Component.translatable("tooltip.fertileflowerbeds.spread_info").withStyle(ChatFormatting.WHITE));
+        tooltipIndex++;
+        comp.add(tooltipIndex, Component.translatable("tooltip.fertileflowerbeds.spread_chance", (int) Math.floor(spreadChance * 100)).withStyle(ChatFormatting.GRAY));
+        tooltipIndex++;
+        if (MutationUtils.canMutate(flowerBlock)) {
+            comp.add(tooltipIndex, Component.translatable("tooltip.fertileflowerbeds.has_mutations").withStyle(ChatFormatting.GREEN));
         }
     }
 
